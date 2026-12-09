@@ -8,6 +8,7 @@ import numpy as np
 import streamlit as st
 
 from coin_detector import detect_coins
+from coin_detector.diff_game import render_difference_game
 
 
 SAMPLE_DIR = Path("sample_images/coins")
@@ -20,6 +21,20 @@ def sample_image_paths() -> list[Path]:
 
 
 st.set_page_config(page_title="한국 동전 합계", page_icon=":material/paid:")
+
+feature = st.segmented_control(
+    "기능 선택",
+    ["동전 합계", "틀린 그림 찾기"],
+    default="동전 합계",
+    key="app_feature",
+    width="stretch",
+)
+
+if feature == "틀린 그림 찾기":
+    st.title("틀린 그림 찾기")
+    st.write("전통 영상 처리로 차이를 찾아 표시하는 30초 게임입니다.")
+    render_difference_game()
+    st.stop()
 
 st.title("한국 동전 합계")
 st.write("사진에서 10원·50원·100원·500원을 찾아 합계를 계산합니다.")

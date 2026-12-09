@@ -18,6 +18,10 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
+## 틀린 그림 찾기
+
+앱 상단에서 **틀린 그림 찾기**를 선택하고 `diff_01` 또는 `diff_02`를 고른 뒤 **게임 시작**을 누릅니다. 30초 안에 그림 A나 B에서 차이가 있는 부분을 클릭하세요. 검출 영역에서 10픽셀 이내의 클릭도 정답으로 인정하며, 시간이 끝나면 남은 차이를 그림에 표시합니다. 마우스 대신 펼침 영역의 좌표 입력으로 판정할 수도 있습니다.
+
 ## Streamlit Community Cloud 게시
 
 1. Streamlit Community Cloud에서 **Create app**을 선택합니다.

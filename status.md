@@ -1,10 +1,25 @@
 # 진행 기록
 
-## 2026-12-09 — 계획 6B 진행 중: GitHub 업로드와 Streamlit 게시
+## 2026-12-09 — 계획 6A 구현 검증 완료, 통합 게시 진행 중
 
-- 상태: 사용자가 `hotman8750-design/cointest` 저장소 업로드와 Streamlit Community Cloud 게시를 요청했다. 공개 저장소에 필요한 파일을 준비 중이다.
-- 개인정보 범위: 사용자가 업로드·카메라 사진이 Cloud 앱 서버로 일시 전송되어 메모리에서 처리되는 것을 승인했다. 저장소에는 합성 샘플만 넣고, 런타임 사진·`.venv`·캐시는 제외한다.
-- 진행: 문서에 Cloud 전송 범위를 반영했고 `requirements.txt`, 테스트용 의존성 목록, 개인정보 및 게시 안내를 준비했다. `.venv`에서 전체 테스트 2개와 `pip check`를 통과했다. `hotman8750-design/cointest`의 `main`에 코드를 push 완료했으며 Community Cloud 연결을 진행한다.
+- 상태: 틀린 그림 찾기 구현과 로컬 검증을 마쳤다. 사용자는 두 기능의 기존 GitHub 저장소 갱신과 Community Cloud 게시를 승인했다.
+- 변경 파일: `README.md`, `app.py`, `coin_detector/diff_detector.py`, `coin_detector/diff_game.py`, `plan.md`, `prd.md`, `status.md`, `tests/test_app.py`, `tests/test_diff_detector.py`.
+- 게임 기준: 한 쌍당 30초, 클릭은 검출 영역에서 10px까지 허용, 검출 박스 평가는 IoU 0.3 이상이다. B 이미지는 ECC 기하 정렬 후 차이를 찾는다.
+- 확인 방법과 결과: 프로젝트 `.venv`에서 동전·게임 집중 pytest `8 passed`; `py_compile` 및 `git diff --check` 통과.
+- 브라우저 확인: 두 이미지가 표시되고 `diff_01` 그림 A 및 `diff_02` 그림 B의 정답 클릭을 확인했다. 30초 만료 후 미발견 박스 표시와 경고 1회도 확인했다.
+- 오류와 해결: CCv2의 이미지 데이터 직렬화 및 NumPy 좌표 직렬화 오류를 수정했다. 만료 경고 중복도 수정하고 단일 경고 회귀 테스트를 추가했다. Playwright의 `selectOption`은 Streamlit ARIA 선택 상자에 맞지 않아 실패했으나 메뉴 선택 방식으로 재확인했다.
+- 개인정보·파일 범위: 사진 데이터나 이미지 경로를 로그에 남기지 않았으며, 미추적 개인 파일(`semes_python/`, `test.py`, `test.ipynb` 및 노트북)은 변경·스테이징하지 않았다.
+- 남은 작업과 위험: GitHub push 및 Cloud 배포 상태 검증이 남았다. 동전 검출의 실제 촬영 조건별 한계는 기존과 동일하다.
+
+## 2026-12-09 — 계획 6B 완료, 6A 진행 준비
+
+- 계획 6B 완료: `hotman8750-design/cointest`의 `main`에 앱·검출 모듈·테스트·합성 샘플·게시 문서를 push했고 Community Cloud 배포를 만들었다.
+- 변경 파일: `.gitignore`, `AGENTS.md`, `README.md`, `app.py`, `coin_detector/`, `plan.md`, `prd.md`, `requirements*.txt`, `sample_images/`, `status.md`, `tests/`. `.venv`, 캐시, 개인 연습용 `test.py`/`test.ipynb`는 제외했다.
+- 확인: `.venv`의 전체 pytest `2 passed`, `pip check` 성공. Cloud 앱에서 `coins_01_white.png`가 렌더링되고 합계 `760원`, 예제 정답 6개 항목 일치 메시지를 확인했다.
+- 배포 주소: `https://cointest-ntwehjdb5qwzsnmeyuzwbt.streamlit.app/`.
+- 개인정보: 사용자가 Cloud 앱 서버의 일시 전송을 승인했으며, 앱 화면과 README에 이를 고지했다. 사진을 영구 저장하거나 외부 비전 API로 보내지 않는다.
+- 남은 위험: 실제 사용자 촬영 사진의 정확도는 예제 기반 테스트로 보장되지 않는다. Cloud 최초 실행은 Python 3.14.10 환경에서 확인했다.
+- 다음 단계: 사용자가 선택 A(틀린 그림 찾기) 구현을 승인했다. 게임 시간과 판정 기준을 정한 후 계획 6A를 진행한다.
 
 ## 2026-12-09 — 계획 2~5·7 완료
 
