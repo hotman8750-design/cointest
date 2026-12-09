@@ -4,7 +4,7 @@
 
 - 상태: 사용자가 `hotman8750-design/cointest` 저장소 업로드와 Streamlit Community Cloud 게시를 요청했다. 공개 저장소에 필요한 파일을 준비 중이다.
 - 개인정보 범위: 사용자가 업로드·카메라 사진이 Cloud 앱 서버로 일시 전송되어 메모리에서 처리되는 것을 승인했다. 저장소에는 합성 샘플만 넣고, 런타임 사진·`.venv`·캐시는 제외한다.
-- 진행: 문서에 Cloud 전송 범위를 반영했고 `requirements.txt`, 테스트용 의존성 목록, 개인정보 및 게시 안내를 준비했다. GitHub CLI 인증이 완료되지 않아 push는 대기 중이다.
+- 진행: 문서에 Cloud 전송 범위를 반영했고 `requirements.txt`, 테스트용 의존성 목록, 개인정보 및 게시 안내를 준비했다. `.venv`에서 전체 테스트 2개와 `pip check`를 통과했고, GitHub CLI 기기 인증도 완료했다. 로컬 커밋을 `main`에 push하고 Streamlit 게시를 진행한다.
 
 ## 2026-12-09 — 계획 2~5·7 완료
 
